@@ -59,7 +59,7 @@ legend{padding:0;margin-bottom:8px;font-size:14px;font-weight:700}
 .conta small{display:block;color:var(--fraco)}
 .passo{display:flex;align-items:center;gap:4px}
 .passo button{width:44px;height:44px;border:1px solid var(--borda);border-radius:8px;background:transparent;color:var(--texto);font:500 22px 'DM Sans',sans-serif;cursor:pointer}
-.passo button:disabled{opacity:.35;cursor:default}
+.passo button[aria-disabled="true"]{opacity:.35;cursor:default}
 .passo output{min-width:32px;text-align:center;font-weight:700}
 .proposta{margin-top:16px;padding:20px;border-radius:10px;background:var(--texto);color:#141416}
 .proposta h3{font-size:18px}
@@ -70,6 +70,16 @@ legend{padding:0;margin-bottom:8px;font-size:14px;font-weight:700}
 .total strong{font:700 32px 'Bricolage Grotesque',system-ui,sans-serif}
 .proposta p{font-size:15px;margin-top:6px}
 .aviso{margin-top:12px;font-size:14px;color:var(--fraco)}
+[hidden]{display:none!important}
+.visoes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
+.visoes button,.secundario{min-height:44px;padding:8px 12px;border:1px solid var(--borda);border-radius:8px;background:transparent;color:var(--texto);font:700 15px 'DM Sans',system-ui,sans-serif;cursor:pointer}
+.visoes button[aria-pressed="true"]{border-color:var(--cor);background:rgba(255,90,54,.12)}
+.secundario:disabled{opacity:.45;cursor:default}
+.campo{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:700}
+.campo input,.campo textarea{width:100%;min-height:48px;padding:8px 12px;border:1px solid var(--borda);border-radius:8px;background:var(--fundo);color:var(--texto);font:400 16px 'DM Sans',sans-serif}
+#revisao{display:flex;flex-direction:column;gap:12px}
+#revisao .proposta{margin:0;overflow-wrap:anywhere}
+#revisao .aviso{margin:0}
 .duas{display:flex;flex-wrap:wrap;gap:24px;margin-top:28px;align-items:flex-start}
 .duas>.caixa{flex:1.5 1 420px;max-width:100%;background:var(--fundo)}
 .duas>.lado{flex:1 1 280px;min-width:0;background:var(--fundo)}
@@ -89,7 +99,10 @@ legend{padding:0;margin-bottom:8px;font-size:14px;font-weight:700}
 #comentarios{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
 #comentarios li{display:flex;gap:12px;padding:10px 12px;border:1px solid var(--linha);border-radius:8px;overflow-wrap:anywhere}
 #comentarios b{flex:none;color:var(--cor);font-variant-numeric:tabular-nums}
-#comentarios li span{min-width:0}
+#comentarios li span{min-width:0;flex:1}
+#comentarios li{align-items:center}
+#comentarios small{display:block;color:var(--fraco)}
+#comentarios button{flex:none;padding:4px 10px;font-size:14px}
 .servico{display:flex;flex-wrap:wrap;gap:12px 48px;padding:28px 0;border-top:1px solid var(--linha)}
 .servico h3{flex:1 1 240px}
 .servico p{flex:2 1 300px}
@@ -131,8 +144,13 @@ mark{background:linear-gradient(transparent 62%,rgba(255,90,54,.45) 62%);color:v
 <section class="wrap" style="max-width:640px;padding-top:0">
 <div class="caixa" id="orcamento">
 <h2 style="font-size:24px;margin-bottom:16px">Orçamento na hora</h2>
+<div class="visoes" role="group" aria-label="Visão">
+<button type="button" id="verCliente" aria-pressed="true">O cliente responde</button>
+<button type="button" id="verRevisao" aria-pressed="false">Você revisa</button>
+</div>
+<div id="cliente">
 <fieldset>
-<legend>Pacote</legend>
+<legend>Tipo</legend>
 <div class="opcoes">
 <label class="opcao"><input type="radio" name="pacote" value="1800" data-nome="Institucional" checked><span>Institucional<small>R$ 1.800</small></span></label>
 <label class="opcao"><input type="radio" name="pacote" value="2500" data-nome="Casamento"><span>Casamento<small>R$ 2.500</small></span></label>
@@ -148,17 +166,32 @@ mark{background:linear-gradient(transparent 62%,rgba(255,90,54,.45) 62%);color:v
 <button type="button" id="mais" aria-label="Somar uma diária extra">+</button>
 </div>
 </div>
+<fieldset style="margin-bottom:16px">
+<legend>Prazo</legend>
+<div class="opcoes">
+<label class="opcao"><input type="radio" name="prazo" id="normal" checked><span>Normal<small>sem acréscimo</small></span></label>
+<label class="opcao"><input type="radio" name="prazo" id="urgente"><span>Urgente<small>+20% sobre o total</small></span></label>
+</div>
+</fieldset>
 <div class="opcoes">
 <label class="opcao"><input type="checkbox" id="drone"><span>Drone<small>R$ 400</small></span></label>
-<label class="opcao"><input type="checkbox" id="urgente"><span>Urgente<small>+20% sobre o total</small></span></label>
 </div>
+<p class="aviso">Valores de exemplo. Os reais são os seus. Nada é enviado ou salvo.</p>
+</div>
+<div id="revisao" hidden>
+<label class="campo">Nome do cliente<input id="nomeCliente" maxlength="60" autocomplete="off" placeholder="Ex.: Cliente Exemplo"></label>
 <div class="proposta">
 <h3>Proposta</h3>
+<p id="para" hidden></p>
 <ul id="itens"></ul>
 <div class="total" aria-live="polite"><span>Total</span><strong id="total"></strong></div>
 <p>2 rodadas de alteração incluídas</p>
 </div>
+<button class="botao" type="button" id="copiar">Copiar proposta</button>
+<p id="copiado" role="status" class="aviso"></p>
+<label class="campo" id="manualRotulo" hidden>Texto da proposta<textarea id="manual" rows="8" readonly></textarea></label>
 <p class="aviso">Valores de exemplo. Os reais são os seus. Nada é enviado ou salvo.</p>
+</div>
 </div>
 </section>
 
@@ -187,9 +220,11 @@ mark{background:linear-gradient(transparent 62%,rgba(255,90,54,.45) 62%);color:v
 </form>
 </div>
 <div class="caixa lado">
-<span class="rodada">Rodada 1 de 2</span>
+<span class="rodada" id="rodada" aria-live="polite">Rodada 1 de 2</span>
 <h3>Pedidos do cliente</h3>
 <ul id="comentarios" aria-live="polite"></ul>
+<p id="avisoRodada" role="status" class="fraco"></p>
+<button class="secundario" type="button" id="enviar">Enviar rodada</button>
 <p id="situacao" role="status" class="fraco">Aguardando aprovação</p>
 <button class="botao" type="button" id="aprovar">Aprovar versão</button>
 </div>
@@ -273,6 +308,7 @@ const $ = id => document.getElementById(id);
 const brl = v => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 
 let diarias = 0;
+let atual;
 const orcar = () => {
   const p = document.querySelector('[name=pacote]:checked');
   const itens = [[p.dataset.nome, Number(p.value)]];
@@ -286,24 +322,77 @@ const orcar = () => {
     return li;
   }));
   $('total').textContent = brl(total);
+  atual = { itens, total };
+  const nome = $('nomeCliente').value.trim();
+  $('para').textContent = `Para: ${nome}`;
+  $('para').hidden = !nome;
+  $('copiado').textContent = '';
+  $('manualRotulo').hidden = true;
   $('diarias').textContent = diarias;
-  $('menos').disabled = diarias === 0;
-  $('mais').disabled = diarias === 10;
+  $('menos').setAttribute('aria-disabled', diarias === 0);
+  $('mais').setAttribute('aria-disabled', diarias === 10);
 };
-$('orcamento').addEventListener('change', orcar);
-$('menos').onclick = () => { diarias--; orcar(); };
-$('mais').onclick = () => { diarias++; orcar(); };
+$('orcamento').addEventListener('change', e => { if (e.target.id !== 'nomeCliente') orcar(); });
+$('nomeCliente').addEventListener('input', orcar);
+const passo = d => () => { diarias = Math.min(10, Math.max(0, diarias + d)); orcar(); };
+$('menos').onclick = passo(-1);
+$('mais').onclick = passo(1);
+const ver = revisao => {
+  $('cliente').hidden = revisao;
+  $('revisao').hidden = !revisao;
+  $('verCliente').setAttribute('aria-pressed', !revisao);
+  $('verRevisao').setAttribute('aria-pressed', revisao);
+};
+$('verCliente').onclick = () => ver(false);
+$('verRevisao').onclick = () => ver(true);
+$('copiar').onclick = async () => {
+  const nome = $('nomeCliente').value.trim();
+  const texto = [nome ? `Proposta para ${nome}` : 'Proposta',
+    ...atual.itens.map(([n, v]) => `${n}: ${brl(v)}`),
+    `Total: ${brl(atual.total)}`, '2 rodadas de alteração incluídas', 'Valores de exemplo'].join('\n');
+  const semNome = nome ? '' : ' Sem o nome do cliente.';
+  try {
+    await navigator.clipboard.writeText(texto);
+    $('manualRotulo').hidden = true;
+    $('copiado').textContent = 'Proposta copiada.' + semNome;
+  } catch {
+    $('manual').value = texto;
+    $('manualRotulo').hidden = false;
+    $('manual').select();
+    $('copiado').textContent = 'Não deu para copiar sozinho. Copie o texto abaixo.' + semNome;
+  }
+};
 orcar();
 
 const relogio = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 const comentarios = [[42, 'trocar a música']];
+let rodada = 1, esgotado = false;
 let aprovado = false;
+const pendentes = () => comentarios.filter(c => !c[2]).length;
+const controlar = () => {
+  $('enviar').disabled = aprovado || esgotado || !pendentes();
+  $('comentarios').querySelectorAll('button').forEach(b => b.disabled = aprovado);
+};
 const listar = () => {
   const ordem = [...comentarios].sort((a, b) => a[0] - b[0]);
-  $('comentarios').replaceChildren(...ordem.map(([s, texto]) => {
+  const itens = ordem.map(c => {
+    const [s, texto, enviado] = c;
     const li = document.createElement('li'), b = document.createElement('b'), t = document.createElement('span');
-    b.textContent = relogio(s); t.textContent = texto; li.append(b, t); return li;
-  }));
+    b.textContent = relogio(s); t.textContent = texto; li.append(b, t);
+    if (enviado) {
+      const m = document.createElement('small'); m.textContent = `enviado na rodada ${enviado}`; t.append(m);
+    } else {
+      const x = document.createElement('button');
+      x.type = 'button'; x.className = 'secundario'; x.textContent = 'Apagar';
+      x.setAttribute('aria-label', `Apagar comentário de ${relogio(s)}: ${texto}`);
+      x.onclick = () => { comentarios.splice(comentarios.indexOf(c), 1); listar(); $('texto').focus(); };
+      li.append(x);
+    }
+    return li;
+  });
+  if (!itens.length) { const li = document.createElement('li'); li.textContent = 'Nenhum pedido ainda.'; itens.push(li); }
+  $('comentarios').replaceChildren(...itens);
+  controlar();
   $('marcas').replaceChildren(...ordem.map(([s]) => {
     const i = document.createElement('i'); i.style.left = `${s / 90 * 100}%`; return i;
   }));
@@ -323,11 +412,26 @@ $('novo').onsubmit = e => {
   $('texto').value = '';
   listar();
 };
+$('enviar').onclick = e => {
+  if (e.detail > 1 || aprovado || esgotado || !pendentes()) return;
+  comentarios.forEach(c => c[2] ||= rodada);
+  if (rodada === 1) {
+    rodada = 2;
+    $('rodada').textContent = 'Rodada 2 de 2';
+    $('avisoRodada').textContent = 'Rodada 1 enviada. Nesta demonstração nada é enviado.';
+  } else {
+    esgotado = true;
+    $('avisoRodada').textContent = 'As 2 rodadas incluídas foram usadas. Uma nova alteração é cobrada à parte.';
+  }
+  listar();
+  $('texto').focus();
+};
 $('aprovar').onclick = () => {
   aprovado = !aprovado;
   $('situacao').textContent = aprovado ? 'Versão aprovada. Nesta demonstração nada é enviado.' : 'Aguardando aprovação';
   $('aprovar').textContent = aprovado ? 'Desfazer aprovação' : 'Aprovar versão';
   $('novo').querySelectorAll('input,button').forEach(c => c.disabled = aprovado);
+  controlar();
 };
 mirar(); listar();
 })();
