@@ -45,7 +45,7 @@ a.botao:hover{color:#0E0E10;filter:brightness(1.1)}
 .topo>div{flex:1 1 320px;min-width:0}
 .chamada{display:flex;flex-direction:column;gap:24px;align-items:flex-start}
 .chamada p{max-width:42ch;font-size:19px}
-.topo>.caixa{flex:1.2 1 320px}
+.topo>video{flex:1.25 1 340px;min-width:0;width:100%;height:auto;aspect-ratio:16/9;background:var(--painel);border:1px solid var(--linha);border-radius:14px}
 .caixa{background:var(--painel);border:1px solid var(--linha);border-radius:14px;padding:clamp(16px,3vw,28px);min-width:0}
 fieldset{border:0;margin:0;padding:0;min-width:0}
 legend{padding:0;margin-bottom:8px;font-size:14px;font-weight:700}
@@ -109,7 +109,7 @@ mark{background:linear-gradient(transparent 62%,rgba(255,90,54,.45) 62%);color:v
 <span class="marca">Eli Junior</span>
 <nav aria-label="Principal">
 <a href="#servicos">O que automatizo</a>
-<a href="#aprovacao">Demonstrações</a>
+<a href="#orcamento">Demonstrações</a>
 <a href="#como">Como trabalho</a>
 <a class="destaque" href="#conversa">Conversar</a>
 </nav>
@@ -123,6 +123,12 @@ mark{background:linear-gradient(transparent 62%,rgba(255,90,54,.45) 62%);color:v
 <a class="botao" href="#conversa">Conversar</a>
 </div>
 
+<video controls playsinline preload="none" poster="video.jpg" width="1280" height="720" aria-label="Vídeo de apresentação: orçamento e aprovação para videomakers, com história inventada">
+<source src="video.mp4" type="video/mp4">
+</video>
+</section>
+
+<section class="wrap" style="max-width:640px;padding-top:0">
 <div class="caixa" id="orcamento">
 <h2 style="font-size:24px;margin-bottom:16px">Orçamento na hora</h2>
 <fieldset>
