@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Eli Junior: automação para videomakers</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta name="description" content="Orçamento, aprovação e entrega organizados, sob medida para videomakers.">
+<link rel="canonical" href="https://juniorapeles.github.io/videomaker-atende/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://juniorapeles.github.io/videomaker-atende/">
+<meta property="og:title" content="Eli Junior: automação para videomakers">
+<meta property="og:description" content="Orçamento, aprovação e entrega organizados, sob medida para videomakers.">
+<meta property="og:image" content="https://juniorapeles.github.io/videomaker-atende/previa.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
+<style>
+:root{--fundo:#0E0E10;--painel:#18181C;--linha:#2E2E35;--borda:#6E6B73;--texto:#F4F1EC;--fraco:#B7B2AA;--cor:#FF5A36}
+html{color-scheme:dark}
+body{margin:0;background:var(--fundo);color:var(--texto);font:17px/1.6 'DM Sans',system-ui,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+a{color:var(--cor)}
+:focus-visible{outline:3px solid var(--cor);outline-offset:2px}
+h1,h2,h3{margin:0;font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.15}
+h1{font-size:clamp(38px,5.4vw,62px);font-weight:700;letter-spacing:-.02em;line-height:1.05}
+h2{font-size:clamp(28px,4vw,40px);font-weight:700;letter-spacing:-.01em}
+h3{font-size:22px;font-weight:600}
+p{margin:0}
+.fraco{color:var(--fraco)}
+.wrap{max-width:1120px;margin:0 auto;padding:clamp(48px,7vw,80px) 24px}
+.faixa{background:var(--painel);border-top:1px solid var(--linha);border-bottom:1px solid var(--linha)}
+header{max-width:1120px;margin:0 auto;padding:clamp(16px,3vw,28px) 24px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px}
+.marca{font:700 22px 'Bricolage Grotesque',system-ui,sans-serif}
+nav{display:flex;flex-wrap:wrap;gap:8px}
+nav a{padding:10px 14px;text-decoration:none;color:var(--texto);border-radius:8px}
+nav a:hover{color:var(--cor)}
+nav a.destaque{border:1px solid var(--borda);padding:9px 18px}
+@media (max-width:640px){nav a:not(.destaque){display:none}}
+.botao{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;border:1px solid var(--cor);border-radius:8px;background:var(--cor);color:#0E0E10;font:700 16px 'DM Sans',system-ui,sans-serif;text-decoration:none;cursor:pointer}
+a.botao:hover{color:#0E0E10;filter:brightness(1.1)}
+.botao:disabled{opacity:.45;cursor:default}
+.topo{max-width:1120px;margin:0 auto;padding:clamp(24px,5vw,48px) 24px clamp(48px,8vw,88px);display:flex;flex-wrap:wrap;gap:clamp(32px,5vw,56px);align-items:center}
+.topo>div{flex:1 1 320px;min-width:0}
+.chamada{display:flex;flex-direction:column;gap:24px;align-items:flex-start}
+.chamada p{max-width:42ch;font-size:19px}
+.topo>.caixa{flex:1.2 1 320px}
+.caixa{background:var(--painel);border:1px solid var(--linha);border-radius:14px;padding:clamp(16px,3vw,28px);min-width:0}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{padding:0;margin-bottom:8px;font-size:14px;font-weight:700}
+.opcoes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:8px}
+.opcao{display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 12px;border:1px solid var(--borda);border-radius:8px;cursor:pointer;font-size:15px;line-height:1.3}
+.opcao:has(input:checked){border-color:var(--cor);background:rgba(255,90,54,.12)}
+.opcao input{width:18px;height:18px;margin:0;flex:none;accent-color:var(--cor)}
+.opcao span{flex:1;min-width:0}
+.opcao small{display:block;color:var(--fraco);font-size:13px}
+.conta{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:16px 0 8px;font-size:15px}
+.conta small{display:block;color:var(--fraco)}
+.passo{display:flex;align-items:center;gap:4px}
+.passo button{width:44px;height:44px;border:1px solid var(--borda);border-radius:8px;background:transparent;color:var(--texto);font:500 22px 'DM Sans',sans-serif;cursor:pointer}
+.passo button:disabled{opacity:.35;cursor:default}
+.passo output{min-width:32px;text-align:center;font-weight:700}
+.proposta{margin-top:16px;padding:20px;border-radius:10px;background:var(--texto);color:#141416}
+.proposta h3{font-size:18px}
+.proposta ul{list-style:none;margin:12px 0;padding:0}
+.proposta li{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px solid #D9D4CB}
+.proposta li span:last-child{white-space:nowrap}
+.total{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;font-weight:700}
+.total strong{font:700 32px 'Bricolage Grotesque',system-ui,sans-serif}
+.proposta p{font-size:15px;margin-top:6px}
+.aviso{margin-top:12px;font-size:14px;color:var(--fraco)}
+.duas{display:flex;flex-wrap:wrap;gap:24px;margin-top:28px;align-items:flex-start}
+.duas>.caixa{flex:1.5 1 420px;max-width:100%;background:var(--fundo)}
+.duas>.lado{flex:1 1 280px;min-width:0;background:var(--fundo)}
+.tela{aspect-ratio:16/9;border-radius:10px;background:linear-gradient(135deg,#2A2A31,#17171B 55%,#3A1F19);display:flex;flex-direction:column;justify-content:space-between;padding:14px;font-size:13px}
+.tela .play{align-self:center;width:0;height:0;border-top:22px solid transparent;border-bottom:22px solid transparent;border-left:36px solid var(--texto);opacity:.8}
+.tela .tempo{align-self:flex-end;padding:2px 10px;border-radius:4px;background:#000;font-variant-numeric:tabular-nums;font-size:15px;font-weight:700}
+.linha-tempo{margin-top:12px}
+.linha-tempo input{display:block;width:100%;height:44px;margin:0;accent-color:var(--cor);cursor:pointer}
+.marcas{position:relative;height:10px;margin:0 8px}
+.marcas i{position:absolute;top:0;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--cor)}
+.pontas{display:flex;justify-content:space-between;font-size:13px;color:var(--fraco)}
+.novo{display:flex;flex-direction:column;gap:6px;margin-top:16px;font-size:14px;font-weight:700}
+.novo div{display:flex;flex-wrap:wrap;gap:8px}
+.novo input{flex:1 1 200px;min-width:0;min-height:48px;padding:8px 12px;border:1px solid var(--borda);border-radius:8px;background:var(--painel);color:var(--texto);font:400 16px 'DM Sans',sans-serif}
+.lado{display:flex;flex-direction:column;gap:16px}
+.rodada{align-self:flex-start;padding:4px 12px;border:1px solid var(--cor);border-radius:999px;font-size:14px;font-weight:700}
+#comentarios{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+#comentarios li{display:flex;gap:12px;padding:10px 12px;border:1px solid var(--linha);border-radius:8px;overflow-wrap:anywhere}
+#comentarios b{flex:none;color:var(--cor);font-variant-numeric:tabular-nums}
+#comentarios li span{min-width:0}
+.servico{display:flex;flex-wrap:wrap;gap:12px 48px;padding:28px 0;border-top:1px solid var(--linha)}
+.servico h3{flex:1 1 240px}
+.servico p{flex:2 1 300px}
+.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:32px}
+.grade h3{font-size:20px;margin-bottom:8px}
+ol{list-style:none;margin:40px 0 0;padding:0}
+ol li{display:flex;flex-direction:column;gap:8px}
+ol .n{color:var(--cor);font:600 20px 'Bricolage Grotesque',system-ui,sans-serif}
+.contato{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--borda);border-radius:8px;color:var(--texto);font-size:16px;font-weight:700;text-decoration:none}
+.contato:hover{color:var(--cor)}
+mark{background:linear-gradient(transparent 62%,rgba(255,90,54,.45) 62%);color:var(--texto);padding:0 1px}
+</style>
+</head>
+<body>
+
+<header>
+<span class="marca">Eli Junior</span>
+<nav aria-label="Principal">
+<a href="#servicos">O que automatizo</a>
+<a href="#aprovacao">Demonstrações</a>
+<a href="#como">Como trabalho</a>
+<a class="destaque" href="#conversa">Conversar</a>
+</nav>
+</header>
+
+<main>
+<section class="topo">
+<div class="chamada">
+<h1>Você edita. <span style="display:block">O orçamento sai sozinho.</span></h1>
+<p class="fraco">Orçamento, aprovação e entrega organizados, sob medida para videomakers.</p>
+<a class="botao" href="#conversa">Conversar</a>
+</div>
+
+<div class="caixa" id="orcamento">
+<h2 style="font-size:24px;margin-bottom:16px">Orçamento na hora</h2>
+<fieldset>
+<legend>Pacote</legend>
+<div class="opcoes">
+<label class="opcao"><input type="radio" name="pacote" value="1800" data-nome="Institucional" checked><span>Institucional<small>R$ 1.800</small></span></label>
+<label class="opcao"><input type="radio" name="pacote" value="2500" data-nome="Casamento"><span>Casamento<small>R$ 2.500</small></span></label>
+<label class="opcao"><input type="radio" name="pacote" value="1500" data-nome="Evento"><span>Evento<small>R$ 1.500</small></span></label>
+<label class="opcao"><input type="radio" name="pacote" value="900" data-nome="Pacote de Reels"><span>Pacote de Reels<small>R$ 900</small></span></label>
+</div>
+</fieldset>
+<div class="conta">
+<span id="rotuloDiarias">Diária extra<small>R$ 800 cada</small></span>
+<div class="passo" role="group" aria-labelledby="rotuloDiarias">
+<button type="button" id="menos" aria-label="Tirar uma diária extra">−</button>
+<output id="diarias" aria-live="polite">0</output>
+<button type="button" id="mais" aria-label="Somar uma diária extra">+</button>
+</div>
+</div>
+<div class="opcoes">
+<label class="opcao"><input type="checkbox" id="drone"><span>Drone<small>R$ 400</small></span></label>
+<label class="opcao"><input type="checkbox" id="urgente"><span>Urgente<small>+20% sobre o total</small></span></label>
+</div>
+<div class="proposta">
+<h3>Proposta</h3>
+<ul id="itens"></ul>
+<div class="total" aria-live="polite"><span>Total</span><strong id="total"></strong></div>
+<p>2 rodadas de alteração incluídas</p>
+</div>
+<p class="aviso">Valores de exemplo. Os reais são os seus. Nada é enviado ou salvo.</p>
+</div>
+</section>
+
+<section class="faixa" id="aprovacao">
+<div class="wrap">
+<h2>O cliente aprova no minuto certo</h2>
+<p class="fraco" style="margin-top:8px">Clique em um ponto da linha do tempo e escreva o ajuste. Demonstração com dados fictícios: nada é enviado ou salvo.</p>
+<div class="duas">
+<div class="caixa">
+<div class="tela">
+<span>Video_exemplo_v1.mp4</span>
+<span class="play" aria-hidden="true"></span>
+<span class="tempo" id="tempo">0:42</span>
+</div>
+<div class="linha-tempo">
+<input type="range" id="ponto" min="0" max="90" value="42" aria-label="Ponto do vídeo" autocomplete="off">
+<div class="marcas" id="marcas" aria-hidden="true"></div>
+<div class="pontas" aria-hidden="true"><span>0:00</span><span>1:30</span></div>
+</div>
+<form class="novo" id="novo" autocomplete="off">
+<label for="texto">Comentário em <span id="tempoRotulo">0:42</span></label>
+<div>
+<input id="texto" maxlength="120" placeholder="Ex.: aumentar o logo" required>
+<button class="botao" type="submit">Comentar</button>
+</div>
+</form>
+</div>
+<div class="caixa lado">
+<span class="rodada">Rodada 1 de 2</span>
+<h3>Pedidos do cliente</h3>
+<ul id="comentarios" aria-live="polite"></ul>
+<p id="situacao" role="status" class="fraco">Aguardando aprovação</p>
+<button class="botao" type="button" id="aprovar">Aprovar versão</button>
+</div>
+</div>
+</div>
+</section>
+
+<section class="wrap" id="servicos">
+<h2 style="margin-bottom:32px">O que automatizo</h2>
+<div class="servico"><h3>Orçamento</h3><p class="fraco">Você marca o pacote e os extras, e a proposta sai com itens, total e rodadas de alteração incluídas. Você confere antes de enviar.</p></div>
+<div class="servico"><h3>Aprovação</h3><p class="fraco">O cliente comenta direto no minuto do vídeo. Os pedidos ficam em uma lista, com a contagem de rodadas.</p></div>
+<div class="servico"><h3>Entrega e cobrança</h3><p class="fraco">A versão aprovada, o link de entrega e o lembrete de pagamento ficam organizados em um só lugar.</p></div>
+</section>
+
+<section class="faixa" id="como">
+<div class="wrap">
+<h2>Como trabalho</h2>
+<ol class="grade">
+<li><span class="n">1ª etapa</span><strong style="font-size:20px">Conversa</strong><span class="fraco">Entendo a rotina e escolho com você um único problema.</span></li>
+<li><span class="n">2ª etapa</span><strong style="font-size:20px">Teste com dados inventados</strong><span class="fraco">Você vê funcionando antes de qualquer dado real entrar.</span></li>
+<li><span class="n">3ª etapa</span><strong style="font-size:20px">Uso no dia a dia</strong><span class="fraco">Combinamos por escrito onde os dados ficam e quem acessa.</span></li>
+</ol>
+</div>
+</section>
+
+<section class="wrap" style="display:flex;flex-wrap:wrap;gap:16px 48px">
+<h2 style="flex:1 1 240px">Quem faz</h2>
+<div style="flex:2 1 300px;min-width:0;display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;align-items:center;gap:16px">
+<img src="eli.jpg" alt="Foto de Eli Francisco Apeles Junior" width="400" height="408" loading="lazy" style="width:96px;height:96px;flex:none;border-radius:50%;object-fit:cover;object-position:center 20%">
+<div style="min-width:0">
+<p style="font-size:20px;font-weight:700">Eli Francisco Apeles Junior</p>
+<p class="fraco" style="font-size:15px">CNPJ 57.080.565/0001-43</p>
+</div>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<a class="contato" href="https://wa.me/5511974717097?text=Oi%2C%20Eli!%20Sou%20videomaker%20e%20quero%20automatizar%20uma%20tarefa%3A%20" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#25D366" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/><path fill="#fff" d="M8.4 7.2c.4-.4 1-.3 1.2.2l.9 2.1-.8 1.1c.9 1.8 2.3 3.1 4.1 3.9l.9-1.1 2.1 1c.4.2.4.8.1 1.4-.7 1.1-2 1.5-3.4 1.1-3-.9-5.4-3.3-6.3-6.3-.3-1.3.1-2.5 1.2-3.4z"/></svg>WhatsApp</a>
+<a class="contato" href="mailto:elijunior.apeles2005@gmail.com"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M2 8l4 3v9H3a1 1 0 0 1-1-1z"/><path fill="#34A853" d="M22 8l-4 3v9h3a1 1 0 0 0 1-1z"/><path fill="#EA4335" d="M6 11V6.5l6 4.5 6-4.5V11l-6 4.5z"/><path fill="#C5221F" d="M2 8V6.2C2 4.4 4.1 3.4 5.5 4.5l.5.4V11z"/><path fill="#FBBC04" d="M22 8V6.2c0-1.8-2.1-2.8-3.5-1.7l-.5.4V11z"/></svg>Gmail</a>
+<a class="contato" href="https://www.linkedin.com/in/develi/" target="_blank" rel="noopener me"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="4" fill="#0A66C2"/><path fill="#fff" d="M5 9.5h3V19H5zM6.5 4.8a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6zM10 9.5h2.9v1.3c.5-.9 1.6-1.5 3-1.5 2.4 0 3.1 1.5 3.1 3.9V19h-3v-5.2c0-1.2-.3-2-1.4-2-1.2 0-1.6.9-1.6 2.1V19h-3z"/></svg>LinkedIn</a>
+</div>
+<p class="fraco" style="max-width:60ch;font-size:19px">Sou <mark>desenvolvedor dedicado ao seu trabalho</mark>: entendo como você trabalha e construo o que <mark>faz você editar mais e digitar menos</mark>. Trabalho com sistemas de gestão de empresas, integrações e automação, em áreas como faturamento e financeiro. Você fala direto com quem constrói.</p>
+</div>
+</section>
+
+<section class="faixa" id="dados">
+<div class="wrap">
+<h2 style="margin-bottom:32px">Onde ficam os seus dados</h2>
+<div class="grade">
+<div><h3>Separados</h3><p class="fraco">Você tem a própria instalação e o próprio banco. Outro videomaker não enxerga os seus dados.</p></div>
+<div><h3>No seu nome</h3><p class="fraco">A conta do WhatsApp e o banco ficam com você. Eu cuido do sistema, você é o dono.</p></div>
+<div><h3>Acesso que você corta</h3><p class="fraco">Você pode retirar o meu acesso quando quiser. O prazo para apagar os dados fica por escrito.</p></div>
+</div>
+</div>
+</section>
+
+<section class="wrap" id="perguntas">
+<h2 style="margin-bottom:32px">Perguntas diretas</h2>
+<div class="grade">
+<div><h3>Quanto custa?</h3><p class="fraco">Depende da tarefa. Você recebe valor e prazo por escrito antes de decidir.</p></div>
+<div><h3>Funciona no meu WhatsApp?</h3><p class="fraco">Em geral sim, se você já usa o WhatsApp Business. Confiro a sua conta antes de começar.</p></div>
+<div><h3>Meus arquivos ficam onde?</h3><p class="fraco">Nas suas contas. Onde cada arquivo fica, quem acessa e por quanto tempo é combinado por escrito antes de começar.</p></div>
+<div><h3>Como sei que vai funcionar?</h3><p class="fraco">Você testa antes. Começamos com uma tarefa só e dados inventados, e os dados reais só entram com o seu ok.</p></div>
+</div>
+</section>
+
+<section class="faixa" id="conversa">
+<div class="wrap" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:32px">
+<div style="min-width:0">
+<h2 style="margin-bottom:8px">Qual tarefa você não aguenta mais repetir?</h2>
+<p class="fraco">WhatsApp (11) 97471-7097</p>
+</div>
+<a class="botao" href="https://wa.me/5511974717097?text=Oi%2C%20Eli!%20Sou%20videomaker%20e%20quero%20automatizar%20uma%20tarefa%3A%20" target="_blank" rel="noopener">Conversar no WhatsApp</a>
+</div>
+</section>
+</main>
+
+<script>
+(() => {
+const $ = id => document.getElementById(id);
+const brl = v => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
+let diarias = 0;
+const orcar = () => {
+  const p = document.querySelector('[name=pacote]:checked');
+  const itens = [[p.dataset.nome, Number(p.value)]];
+  if (diarias) itens.push([diarias === 1 ? '1 diária extra' : `${diarias} diárias extras`, diarias * 800]);
+  if ($('drone').checked) itens.push(['Drone', 400]);
+  let total = itens.reduce((s, i) => s + i[1], 0);
+  if ($('urgente').checked) { const taxa = total * 20 / 100; itens.push(['Urgente (+20%)', taxa]); total += taxa; }
+  $('itens').replaceChildren(...itens.map(([nome, valor]) => {
+    const li = document.createElement('li');
+    for (const t of [nome, brl(valor)]) { const s = document.createElement('span'); s.textContent = t; li.append(s); }
+    return li;
+  }));
+  $('total').textContent = brl(total);
+  $('diarias').textContent = diarias;
+  $('menos').disabled = diarias === 0;
+  $('mais').disabled = diarias === 10;
+};
+$('orcamento').addEventListener('change', orcar);
+$('menos').onclick = () => { diarias--; orcar(); };
+$('mais').onclick = () => { diarias++; orcar(); };
+orcar();
+
+const relogio = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+const comentarios = [[42, 'trocar a música']];
+let aprovado = false;
+const listar = () => {
+  const ordem = [...comentarios].sort((a, b) => a[0] - b[0]);
+  $('comentarios').replaceChildren(...ordem.map(([s, texto]) => {
+    const li = document.createElement('li'), b = document.createElement('b'), t = document.createElement('span');
+    b.textContent = relogio(s); t.textContent = texto; li.append(b, t); return li;
+  }));
+  $('marcas').replaceChildren(...ordem.map(([s]) => {
+    const i = document.createElement('i'); i.style.left = `${s / 90 * 100}%`; return i;
+  }));
+};
+const mirar = () => {
+  const t = relogio(Number($('ponto').value));
+  $('tempo').textContent = $('tempoRotulo').textContent = t;
+  $('ponto').setAttribute('aria-valuetext', t);
+};
+$('ponto').addEventListener('input', mirar);
+$('ponto').addEventListener('change', () => { if (!aprovado) $('texto').focus({ preventScroll: true }); });
+$('novo').onsubmit = e => {
+  e.preventDefault();
+  const texto = $('texto').value.trim();
+  if (!texto || aprovado) return;
+  comentarios.push([Number($('ponto').value), texto]);
+  $('texto').value = '';
+  listar();
+};
+$('aprovar').onclick = () => {
+  aprovado = !aprovado;
+  $('situacao').textContent = aprovado ? 'Versão aprovada. Nesta demonstração nada é enviado.' : 'Aguardando aprovação';
+  $('aprovar').textContent = aprovado ? 'Desfazer aprovação' : 'Aprovar versão';
+  $('novo').querySelectorAll('input,button').forEach(c => c.disabled = aprovado);
+};
+mirar(); listar();
+})();
+</script>
+</body>
+</html>
